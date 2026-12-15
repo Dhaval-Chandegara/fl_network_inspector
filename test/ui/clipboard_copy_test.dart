@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/ui/components/copy_button.dart';
 import 'package:fl_network_inspector/src/ui/network_inspector_detail_screen.dart';
 
@@ -28,6 +29,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: CopyButton(
               textProvider: () => 'curl -X GET "https://api.example.com"',
@@ -64,6 +66,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );

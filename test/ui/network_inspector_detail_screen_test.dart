@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/models/http_error_details.dart';
 import 'package:fl_network_inspector/src/models/multipart_entry.dart';
 import 'package:fl_network_inspector/src/models/network_status.dart';
@@ -18,6 +19,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -65,6 +67,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -93,6 +96,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -113,6 +117,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -145,6 +150,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -176,6 +182,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );
@@ -200,6 +207,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorDetailScreen(record: record),
         ),
       );

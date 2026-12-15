@@ -33,14 +33,12 @@ final class NetworkInspector {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
-  /// Internal registration for wrapper-provided navigator key.
-  @internal
+  /// Internal registration for wrapper-provided navigator key. Not public API.
   static void registerWrapperNavigatorKey(GlobalKey<NavigatorState>? key) {
     _wrapperNavigatorKey = key;
   }
 
-  /// Internal unregistration for wrapper-provided navigator key.
-  @internal
+  /// Internal unregistration for wrapper-provided navigator key. Not public API.
   static void unregisterWrapperNavigatorKey([GlobalKey<NavigatorState>? key]) {
     if (key == null || _wrapperNavigatorKey == key) {
       _wrapperNavigatorKey = null;
@@ -54,6 +52,8 @@ final class NetworkInspector {
   /// If [repository] is provided, it is used directly (useful for tests or custom backends).
   /// Otherwise, routes to [InMemoryNetworkInspectorRepository] on Web or when [NetworkInspectorConfig.enableDatabase]
   /// is false, or to [SqliteNetworkInspectorRepository] with desktop FFI initialization.
+  /// If the database cannot be opened, falls back to
+  /// [InMemoryNetworkInspectorRepository] instead of throwing.
   static Future<void> initialize({
     NetworkInspectorConfig config = const NetworkInspectorConfig(),
     NetworkInspectorRepository? repository,
@@ -72,11 +72,22 @@ final class NetworkInspector {
       _repository =
           InMemoryNetworkInspectorRepository(maxRecords: config.maxRecords);
     } else {
-      initDesktopFfiIfRequired();
-      final sqliteRepo =
-          SqliteNetworkInspectorRepository(maxRecords: config.maxRecords);
-      await sqliteRepo.initialize();
-      _repository = sqliteRepo;
+      try {
+        initDesktopFfiIfRequired();
+        final sqliteRepo =
+            SqliteNetworkInspectorRepository(maxRecords: config.maxRecords);
+        await sqliteRepo.initialize();
+        _repository = sqliteRepo;
+      } catch (error) {
+        // A debugging tool must never stop the host app from starting.
+        if (kDebugMode) {
+          debugPrint(
+            '[NetworkInspector] Database unavailable, keeping records in memory: $error',
+          );
+        }
+        _repository =
+            InMemoryNetworkInspectorRepository(maxRecords: config.maxRecords);
+      }
     }
 
     if (config.enableAutoCapture && !kIsWeb) {

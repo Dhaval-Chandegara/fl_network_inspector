@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-15
+
+### Fixed
+- **App stuck at startup on Android 12 and older** ([#1](https://github.com/Dhaval-Chandegara/fl_network_inspector/issues/1)): opening the database threw `Queries can be performed using SQLiteDatabase query or rawQuery methods only` with `sqflite_android` older than 2.4.5.
+- `NetworkInspector.initialize()` no longer throws when the database cannot be opened. It logs the error and keeps records in memory.
+
 ## [1.2.0] - 2026-11-23
 
 ### Added

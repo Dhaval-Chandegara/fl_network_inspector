@@ -132,6 +132,9 @@ class _NetworkInspectorScreenState extends State<NetworkInspectorScreen> {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      // Ripple instead of Android-only InkSparkle: consistent across platforms
+      // and avoids the shader, which fails to paint on Flutter 3.22 tests.
+      splashFactory: InkRipple.splashFactory,
       scaffoldBackgroundColor:
           isDark ? const Color(0xFF121212) : const Color(0xFFF8F9FA),
       appBarTheme: AppBarTheme(

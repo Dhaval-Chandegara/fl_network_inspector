@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/models/body_type.dart';
 import 'package:fl_network_inspector/src/ui/components/json_viewer.dart';
 import 'package:fl_network_inspector/src/ui/utils/json_format_isolate.dart';
@@ -20,7 +21,8 @@ void main() {
         'renders empty state "No payload body recorded" when null or empty',
         (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(rawPayload: null),
           ),
@@ -30,7 +32,8 @@ void main() {
       expect(find.text('No payload body recorded'), findsOneWidget);
 
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(rawPayload: ''),
           ),
@@ -44,7 +47,8 @@ void main() {
         'renders warning banner "[Body truncated at 1MB]" when isTruncated is true',
         (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(
               rawPayload: '{"truncated": true}',
@@ -64,7 +68,8 @@ void main() {
       const raw = '{"title":"Flutter","count":42}';
 
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(
               rawPayload: raw,
@@ -101,6 +106,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(
               rawPayload: largeJson,
@@ -125,7 +131,8 @@ void main() {
           '{"query": "WHERE col = \\":id\\"", "greeting": "hello:"}';
 
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: JsonViewerWidget(
               rawPayload: payload,

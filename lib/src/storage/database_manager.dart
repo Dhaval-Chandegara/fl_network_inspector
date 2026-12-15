@@ -65,7 +65,9 @@ class DatabaseManager {
         version: effectiveVersion,
         onConfigure: (Database db) async {
           // WAL mode and NORMAL synchrony for non-blocking concurrent reads (D-19)
-          await db.execute('PRAGMA journal_mode = WAL;');
+          // journal_mode returns a row, which `execute` rejects on Android 12
+          // and older, so it must be sent as a query.
+          await db.rawQuery('PRAGMA journal_mode = WAL;');
           await db.execute('PRAGMA synchronous = NORMAL;');
         },
         onCreate: (Database db, int version) async {

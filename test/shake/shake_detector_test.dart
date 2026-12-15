@@ -138,14 +138,14 @@ void main() {
       detector.start();
 
       // Emit NaN in x
-      controller.add(
-          UserAccelerometerEvent(double.nan, 20.0, 20.0, DateTime.now()));
+      controller
+          .add(UserAccelerometerEvent(double.nan, 20.0, 20.0, DateTime.now()));
       await Future<void>.delayed(const Duration(milliseconds: 10));
       expect(shakeEvents, isEmpty);
 
       // Emit positive infinity in y
-      controller.add(UserAccelerometerEvent(
-          20.0, double.infinity, 20.0, DateTime.now()));
+      controller.add(
+          UserAccelerometerEvent(20.0, double.infinity, 20.0, DateTime.now()));
       await Future<void>.delayed(const Duration(milliseconds: 10));
       expect(shakeEvents, isEmpty);
 
