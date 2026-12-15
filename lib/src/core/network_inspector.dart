@@ -33,14 +33,12 @@ final class NetworkInspector {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
-  /// Internal registration for wrapper-provided navigator key.
-  @internal
+  /// Internal registration for wrapper-provided navigator key. Not public API.
   static void registerWrapperNavigatorKey(GlobalKey<NavigatorState>? key) {
     _wrapperNavigatorKey = key;
   }
 
-  /// Internal unregistration for wrapper-provided navigator key.
-  @internal
+  /// Internal unregistration for wrapper-provided navigator key. Not public API.
   static void unregisterWrapperNavigatorKey([GlobalKey<NavigatorState>? key]) {
     if (key == null || _wrapperNavigatorKey == key) {
       _wrapperNavigatorKey = null;

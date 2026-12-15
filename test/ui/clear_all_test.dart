@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/repository/in_memory_network_inspector_repository.dart';
 import 'package:fl_network_inspector/src/ui/components/clear_all_dialog.dart';
 import 'package:fl_network_inspector/src/ui/controllers/inspector_view_model.dart';
@@ -15,6 +16,7 @@ void main() {
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () => ClearAllDialog.show(context),
@@ -45,6 +47,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(viewModel: viewModel),
         ),
       );
@@ -75,6 +78,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(viewModel: viewModel),
         ),
       );
@@ -120,6 +124,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(
             repository: repository,
             themeController: themeController,

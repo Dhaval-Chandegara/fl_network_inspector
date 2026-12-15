@@ -2,6 +2,7 @@ import 'dart:async';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../ui/helpers/test_theme.dart';
 import 'package:fl_network_inspector/fl_network_inspector.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 
@@ -34,7 +35,8 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorWrapper(
             child: Scaffold(
               body: Center(child: Text('Test Child')),
@@ -50,7 +52,8 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorWrapper(
             child: Scaffold(
               body: Center(child: Text('App Content')),
@@ -74,7 +77,8 @@ void main() {
 
     testWidgets('ignores shake events below threshold', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorWrapper(
             child: Scaffold(
               body: Center(child: Text('App Content')),
@@ -107,6 +111,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorWrapper(
             customShakeDetector: detector,
             child: const Scaffold(
@@ -142,7 +147,8 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorWrapper(
             child: Scaffold(
               body: Center(child: Text('App Content')),
@@ -178,6 +184,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Builder(
             builder: (context) {
               capturedContext = context;
@@ -212,6 +219,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           navigatorKey: NetworkInspector.navigatorKey,
           home: const Scaffold(
             body: Center(child: Text('NavigatorKey Test')),
@@ -242,6 +250,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           navigatorKey: NetworkInspector.navigatorKey,
           home: const NetworkInspectorWrapper(
             child: Scaffold(
@@ -269,6 +278,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           navigatorKey: NetworkInspector.navigatorKey,
           home: const Scaffold(
             body: Center(child: Text('Standalone Shake App')),

@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/config/network_inspector_config.dart';
 import 'package:fl_network_inspector/src/core/network_inspector.dart';
 import 'package:fl_network_inspector/src/models/network_record.dart';
@@ -42,6 +43,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(repository: repository),
         ),
       );
@@ -71,6 +73,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(repository: repository),
         ),
       );
@@ -101,6 +104,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(repository: repository),
         ),
       );
@@ -117,6 +121,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(repository: repository),
         ),
       );
@@ -144,6 +149,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Builder(
             builder: (context) {
               return Scaffold(
@@ -190,6 +196,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Builder(
             builder: (context) {
               return Scaffold(
@@ -217,6 +224,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(repository: repository),
         ),
       );

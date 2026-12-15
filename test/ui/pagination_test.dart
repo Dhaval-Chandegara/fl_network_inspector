@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 import 'package:fl_network_inspector/src/repository/in_memory_network_inspector_repository.dart';
 import 'package:fl_network_inspector/src/ui/controllers/inspector_view_model.dart';
 import 'package:fl_network_inspector/src/ui/network_inspector_screen.dart';
@@ -19,6 +20,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(
             viewModel: viewModel,
           ),
@@ -63,6 +65,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: NetworkInspectorScreen(
             viewModel: viewModel,
           ),

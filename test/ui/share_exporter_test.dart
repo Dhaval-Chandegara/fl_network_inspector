@@ -6,6 +6,7 @@ import 'package:fl_network_inspector/fl_network_inspector.dart';
 import 'package:fl_network_inspector/src/ui/components/export_action_sheet.dart';
 import 'package:fl_network_inspector/src/ui/utils/share_exporter.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/test_theme.dart';
 
 void main() {
   final sampleRecord = NetworkRecord(
@@ -119,6 +120,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Center(
               child: Builder(
@@ -151,6 +153,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -178,6 +181,7 @@ void main() {
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: ExportActionSheet(record: sampleRecord),
           ),
@@ -207,6 +211,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -248,6 +253,7 @@ void main() {
       late BuildContext testContext;
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(builder: (ctx) {
               testContext = ctx;
@@ -268,6 +274,7 @@ void main() {
       late BuildContext testContext;
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(builder: (ctx) {
               testContext = ctx;
@@ -339,6 +346,7 @@ void main() {
       late BuildContext testContext;
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(
               builder: (context) {
@@ -389,6 +397,7 @@ void main() {
       late BuildContext testContext;
       await tester.pumpWidget(
         MaterialApp(
+          theme: kTestTheme,
           home: Scaffold(
             body: Builder(
               builder: (context) {
