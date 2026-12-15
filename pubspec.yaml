@@ -1,6 +1,6 @@
 name: fl_network_inspector
 description: "A lightweight, modular in-app HTTP network inspector for Flutter applications with shake-to-open and SQLite persistence"
-version: 1.2.0
+version: 1.2.1
 homepage: https://github.com/Dhaval-Chandegara/fl_network_inspector
 repository: https://github.com/Dhaval-Chandegara/fl_network_inspector
 issue_tracker: https://github.com/Dhaval-Chandegara/fl_network_inspector/issues

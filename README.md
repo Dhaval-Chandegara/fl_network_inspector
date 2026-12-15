@@ -87,7 +87,7 @@ Add `fl_network_inspector` to your `pubspec.yaml`:
 dependencies:
   flutter:
     sdk: flutter
-  fl_network_inspector: ^1.2.0
+  fl_network_inspector: ^1.2.1
 ```
 
 Then run:
@@ -316,7 +316,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ">=0.18.0 <0.21.0"
-  fl_network_inspector: ^1.2.0
+  fl_network_inspector: ^1.2.1
 ```
 </details>
 
@@ -331,7 +331,7 @@ If your project or transitive dependencies still pin `share_plus: ^11.0.0` or `^
 ```yaml
 dependencies:
   share_plus: ">=11.0.0 <14.0.0"
-  fl_network_inspector: ^1.2.0
+  fl_network_inspector: ^1.2.1
 ```
 </details>
 
@@ -346,7 +346,7 @@ Older projects pinned to `dio: ^5.0.0` or `5.1.0` fail resolution if an inspecto
 ```yaml
 dependencies:
   dio: ">=5.2.0 <6.0.0"
-  fl_network_inspector: ^1.2.0
+  fl_network_inspector: ^1.2.1
 ```
 </details>
 
